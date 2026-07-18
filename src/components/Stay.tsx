@@ -2,13 +2,18 @@ import { motion } from "motion/react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { useCopyToClipboard } from "@uidotdev/usehooks";
-import { useState } from "react";
+import { toast } from "sonner";
+import { useEffect } from "react";
 export default function Stay() {
   const [copiedText, copyToClipboard] = useCopyToClipboard();
 
-  const hasCopiedText = Boolean(copiedText);
-
   const text = "soleil-2026";
+  useEffect(() => {
+    if (copiedText) {
+      toast("Your item has been copied");
+    }
+  }, [copiedText]);
+
   return (
     <div>
       <div>
@@ -332,7 +337,9 @@ export default function Stay() {
                 <p className="text-sm text-neutral-700">{text}</p>
                 <Button
                   // disabled={hasCopiedText}
-                  onClick={() => copyToClipboard(text)}
+                  onClick={() => {
+                    copyToClipboard(text);
+                  }}
                   className="bg-[#ede9e1] border border-[#c36537] text-[#c36537] hover:bg-[#ecdbd3] hover:text-[#b1aeaa] rounded-full px-4 py-1 text-xs font-medium tracking-wide cursor-pointer h-auto"
                 >
                   Copy

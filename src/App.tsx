@@ -4,6 +4,7 @@ import Main from "./components/Main";
 import Nav from "./components/Nav";
 import Sidebar from "./components/Sidebar";
 import { Tabs } from "./components/ui/tabs";
+import { Toaster } from "sonner";
 
 function App() {
   const [tab, setTab] = useState("your-stay");
@@ -24,6 +25,7 @@ function App() {
           </main>
         </div>
       </Tabs>
+      <Toaster />
     </div>
   );
 }
